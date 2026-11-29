@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q TurboPlay-project.zip
+      - run: printf 'org.gradle.jvmargs=-Xmx2g\nandroid.useAndroidX=true\n' > TurboPlay/gradle.properties
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
